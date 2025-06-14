@@ -8,7 +8,10 @@ import Register from "../pages/Registe/Registe";
 import Login from "../pages/Login/Login";
 import Fridge from "../pages/Fridge/Fridge";
 import MyItams from "../pages/MyItams/MyItams";
-
+import axios from '../ApiHook/axiosInstance';
+import FoodDetails from "../pages/Deatils/FoodDetails";
+import Loading from "../pages/shared/Loading";
+import PrivateRouter from "../provider/PrivateRouter";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -16,6 +19,8 @@ const router = createBrowserRouter([
     children:
     [
       { path:'',
+        loader:()=>axios('/foods/nearexpiring'),
+        hydrateFallbackElement:<Loading></Loading>,
       element:<Home></Home>
     },
     {
@@ -24,11 +29,22 @@ const router = createBrowserRouter([
     },
     {
       path:'/myitams',
-      element:<MyItams></MyItams>
+      element:<PrivateRouter>
+        <MyItams></MyItams>
+      </PrivateRouter>
     },
     {
       path:'/addfood',
-      element:<AddFood></AddFood>
+      element:<PrivateRouter>
+        <AddFood></AddFood>
+      </PrivateRouter>
+    },
+    {
+      path:'/food/:id',
+      loader:({params})=>axios(`/food/${params.id}`),
+      element:<PrivateRouter>
+        <FoodDetails></FoodDetails>
+      </PrivateRouter>
     },
     {
       path:'/login',

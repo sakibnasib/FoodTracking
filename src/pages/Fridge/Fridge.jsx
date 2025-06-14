@@ -1,37 +1,40 @@
-import React from 'react';
-
+import React, { useEffect, useState } from 'react';
+import axios from '../../ApiHook/axiosInstance';
+import FoodsCard from './FoodsCard';
+import Loading from '../shared/Loading';
 const Fridge = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [foods, setFoods] = useState([]);
+  const [loading, setLoading] = useState(true);
+console.log(foods)
+  useEffect(()=>{
+    const fechFoods=async()=>{
+const res=await axios.get(`/foods?q=${searchTerm}`)
+setFoods(res.data)
+setLoading(false)
+    }
+    fechFoods()
+  },[searchTerm])
     return (
         <div>
             {/* head */}
-           <div className="flex justify-between items-center px-10">
-             <div className="flex ">
-                <label className="input">
-  <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-    <g
-      strokeLinejoin="round"
-      strokeLinecap="round"
-      strokeWidth="2.5"
-      fill="none"
-      stroke="currentColor"
-    >
-      <circle cx="11" cy="11" r="8"></circle>
-      <path d="m21 21-4.3-4.3"></path>
-    </g>
-  </svg>
-  <input type="search" required name='title' placeholder="Search" />
-</label>
- <input className='btn' type="submit" value="submit" />
-            </div>
-            {/* menu */}
-            <div className="dropdown dropdown-center">
-  <div tabIndex={0} role="button" className="btn m-1">Click  ⬇️</div>
-  <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-40 p-2 shadow-sm">
-    <li><a>Item 1</a></li>
-    <li><a>Item 2</a></li>
-  </ul>
-</div>
+           <div className="flex justify-center items-center m-5">
+             <input type="text"
+        placeholder="Search by title or category"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)} className="w-full py-3 pl-12 text-sm rounded-full sm:w-96 focus:outline-none bg-gray-100 text-gray-800 focus:bg-gray-50 border"  />
            </div>
+            
+
+           {/*  */}
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+            {loading ? <Loading></Loading>: <>
+            {
+            foods.map(food=><FoodsCard food={food}></FoodsCard>)
+           }
+            </>}
+           </div>
+           <p>{foods.length}</p>
         </div>
     );
 };

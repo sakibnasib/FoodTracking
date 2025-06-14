@@ -1,8 +1,9 @@
 
 import { Link, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
-import { AuthContext } from '../../provider/AuthProvider';
+
 import { use } from 'react';
+import { AuthContext } from '../../provider/AuthProvider';
 
 const Register = () => {
 	const {createUser, setUser, updateUser,goggle}=use(AuthContext);

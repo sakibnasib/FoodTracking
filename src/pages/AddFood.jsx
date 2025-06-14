@@ -1,112 +1,50 @@
-import React from 'react';
+import React, { use } from 'react';
+import axios from '../ApiHook/axiosInstance';
 import { FaCamera, FaCalendarAlt, FaListAlt, FaBox, FaWeightHanging, FaInfoCircle } from 'react-icons/fa';
+import { AuthContext } from '../provider/AuthProvider';
+import { FcVoicemail } from "react-icons/fc";
+import Swal from 'sweetalert2';
+import { useNavigate } from 'react-router';
+
 const AddFood = () => {
+    const {user}=use(AuthContext);
+    const navigate =useNavigate()
     const handleSubmit=(e)=>{
+          e.preventDefault();
          const form = e.target;
-         const formdata= new FormData(form);
-      const alldata=Object.fromEntries(formdata.entries());
-        console.log(alldata)
+        const formData = new FormData(form);
+     const foodData = {
+            foodImage: formData.get('foodImage'),
+            foodTitle: formData.get('foodTitle'),
+            category: formData.get('category'),
+            quantity: formData.get('quantity'),
+            expiryDate: formData.get('expiryDate'),
+            description: formData.get('description'),
+            addedDate: new Date().toISOString().split('T')[0],        
+          userEmail:formData.get('userEmail'),
+        };
+        console.log(foodData)
+ axios.post(`/foods?email=${user.email}`,foodData,{
+        headers: {
+          Authorization: `Bearer ${user?.accessToken}`
+        }
+      })
+      .then(res=>{
+         if (res.data.insertedId){
+            Swal.fire({
+          position: "top-end",
+          icon: "success",
+          title: "Your Food data has been saved",
+          showConfirmButton: false,
+          timer: 1500
+        });
+        navigate('/myitams')
+        form.reset();
+         }
+      })
     }
     return (
-        //   <div className="max-w-2xl mx-auto p-6">
-        //     <h2 className="text-3xl font-bold text-center mb-8">Add New Food Item</h2>
-        //     <form onSubmit={handleAddFood} className="space-y-6">
-        //         {/* Food Image */}
-        //         <div className="space-y-2">
-        //             <label className="block text-sm font-medium">Food Image</label>
-        //             <input
-        //                 type="file"
-        //                 name="foodImage"
-        //                 accept="image/*"
-        //                 className="file-input file-input-bordered w-full"
-        //                 required
-        //             />
-        //         </div>
-
-        //         {/* Food Title */}
-        //         <div className="space-y-2">
-        //             <label className="block text-sm font-medium">Food Title</label>
-        //             <input
-        //                 type="text"
-        //                 name="foodTitle"
-        //                 className="input input-bordered w-full"
-        //                 required
-        //             />
-        //         </div>
-
-        //         {/* Category */}
-        //         <div className="space-y-2">
-        //             <label className="block text-sm font-medium">Category</label>
-        //             <select
-        //                 name="category"
-        //                 className="select select-bordered w-full"
-        //                 required
-        //             >
-        //                 <option value="">Select a category</option>
-        //                 <option value="Dairy">Dairy</option>
-        //                 <option value="Meat">Meat</option>
-        //                 <option value="Vegetables">Vegetables</option>
-        //                 <option value="Snacks">Snacks</option>
-        //                 <option value="Fruits">Fruits</option>
-        //                 <option value="Grains">Grains</option>
-        //                 <option value="Other">Other</option>
-        //             </select>
-        //         </div>
-
-        //         {/* Quantity */}
-        //         <div className="space-y-2">
-        //             <label className="block text-sm font-medium">Quantity</label>
-        //             <input
-        //                 type="number"
-        //                 name="quantity"
-        //                 className="input input-bordered w-full"
-        //                 required
-        //                 min="1"
-        //             />
-        //         </div>
-
-        //         {/* Expiry Date */}
-        //         <div className="space-y-2">
-        //             <label className="block text-sm font-medium">Expiry Date</label>
-        //             <input
-        //                 type="date"
-        //                 name="expiryDate"
-        //                 className="input input-bordered w-full"
-        //                 required
-        //             />
-        //         </div>
-
-        //         {/* Description */}
-        //         <div className="space-y-2">
-        //             <label className="block text-sm font-medium">Description</label>
-        //             <textarea
-        //                 name="description"
-        //                 className="textarea textarea-bordered w-full h-24"
-        //                 required
-        //             />
-        //         </div>
-
-        //         {/* Added Date (Read-only) */}
-        //         <div className="space-y-2">
-        //             <label className="block text-sm font-medium">Added Date</label>
-        //             <input
-        //                 type="date"
-        //                 name="addedDate"
-        //                 defaultValue={new Date().toISOString().split('T')[0]}
-        //                 className="input input-bordered w-full bg-gray-100"
-        //                 readOnly
-        //             />
-        //         </div>
-
-        //         {/* Submit Button */}
-        //         <button
-        //             type="submit"
-        //             className="btn btn-primary w-full bg-[#23BE0A] text-white hover:bg-[#1a9c08]"
-        //         >
-        //             Add Food Item
-        //         </button>
-        //     </form>
-        // </div>
+        
         <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mx-auto">
                 <div className="bg-white rounded-2xl shadow-xl p-8 transform transition-all hover:scale-[1.01]">
@@ -122,10 +60,10 @@ const AddFood = () => {
                             </label>
                            <input
                                 type="text"
-                                name=""
+                                name="foodImage"
                                 className="input input-bordered w-full focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all"
                                 required
-                                placeholder="Enter food title"
+                                placeholder="foodImage"
                             />
                         </div>
 
@@ -209,7 +147,20 @@ const AddFood = () => {
                                 placeholder="Enter food description"
                             />
                         </div>
-
+{/* user Email */}
+<div className="space-y-2 group">
+                            <label className="block text-sm font-medium text-gray-700 flex items-center gap-2">
+                                <FcVoicemail />
+                               User Email
+                            </label>
+                            <input
+                                type="text"
+                                name="userEmail"
+                                defaultValue={user?.email}
+                                className="input input-bordered w-full bg-gray-50 cursor-not-allowed"
+                                readOnly
+                            />
+                        </div>
                         {/* Added Date (Read-only) */}
                         <div className="space-y-2 group">
                             <label className="block text-sm font-medium text-gray-700 flex items-center gap-2">

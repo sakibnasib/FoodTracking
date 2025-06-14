@@ -1,7 +1,18 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
-
+import { AuthContext } from '../../provider/AuthProvider';
+import { Tooltip } from "react-tooltip";
 const Navbar = () => {
+  const {user,logOut}=use(AuthContext);
+  const handleLogOut=()=>{
+    logOut()
+    .then(() =>{
+            
+        })
+        .catch(error =>{
+            console.log(error)
+        })
+  }
     return (
        <div className="navbar bg-primary-content shadow-sm px-5">
   <div className="navbar-start">
@@ -12,43 +23,109 @@ const Navbar = () => {
       <ul
         tabIndex={0}
         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><NavLink>
+        <li><NavLink to='/'
+        className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+        >
             Home
             </NavLink></li>
-        <li><NavLink to='/fridge'>
+        <li><NavLink to='/fridge'
+        className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+        >
             Fridge
             </NavLink></li>
-        <li><NavLink to='/addfood'>
+        <li><NavLink to='/addfood'
+        className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+        >
             Add Food
             </NavLink></li>
-            <li><NavLink to='/myitams'>
+            <li><NavLink to='/myitams'
+            className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+            >
             My Items
             </NavLink></li>
       </ul>
     </div>
-    <a className="btn btn-ghost text-xl">SafeBite</a>
+    <a className="btn btn-ghost text-xl">🥯🕒SafeBite</a>
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
-       <li><NavLink>
+       <li><NavLink to='/'
+       className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+       >
             Home
             </NavLink></li>
-        <li><NavLink to='/fridge'>
+        <li><NavLink to='/fridge'
+        className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+        >
             Fridge
             </NavLink></li>
-        <li><NavLink to='/addfood'>
+        <li><NavLink to='/addfood'
+        className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+        >
             Add Food
             </NavLink></li>
-            <li><NavLink to='/myitams'>
+            <li><NavLink to='/myitams'
+            className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }
+            >
             My Items
             </NavLink></li>
     </ul>
   </div>
   <div className="navbar-end">
-   <div className="">
+     {user? <>
+     <div className="dropdown dropdown-end">
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost btn-circle avatar "
+              >
+                <div className="w-10 rounded-full">
+                  {/* <img alt="" src={user.photoURL} /> */}
+                  <p id="my-anchor-element">
+                    {" "}
+                    <img alt="" src={user.photoURL} />
+                  </p>
+                  <Tooltip
+                    anchorSelect="#my-anchor-element"
+                    content={user?.displayName}
+                    place="left"
+                  />
+                </div>
+              </div>
+              <ul tabIndex={0} className="menu menu-sm dropdown-content ">
+                <li>
+                  <button
+                    onClick={handleLogOut}
+                    className="  font-medium btn btn-soft btn-primar rounded-full "
+                  >
+                    Logout
+                  </button>
+                </li>
+              </ul>
+            </div>
+     </> : <>
+         <div className="">
    <button className='btn btn-outline btn-info ml-3'> <Link to="/login">Login</Link></button>
    <button className='btn btn-outline btn-info'><Link to="/register">Register</Link></button>
    </div>
+        </>}
+  
   </div>
 </div>
     );

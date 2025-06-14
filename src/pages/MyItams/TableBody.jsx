@@ -1,19 +1,45 @@
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import EditFoodModal from './EditeModal';
+import { AuthContext } from '../../provider/AuthProvider';
+import axios from '../../ApiHook/axiosInstance';
+import Swal from 'sweetalert2';
+const TableBody = ({data,mydata,setMydata}) => {
+  const{user}=use(AuthContext)
+  console.log(data)
+  const handleDelete=(_id)=>{
+    Swal.fire({
+  title: "Are you sure?",
+  text: "You won't be able to revert this!",
+  icon: "warning",
+  showCancelButton: true,
+  confirmButtonColor: "#3085d6",
+  cancelButtonColor: "#d33",
+  confirmButtonText: "Yes, delete it!"
+}).then((result) => {
+  if (result.isConfirmed) {
+axios.delete(`/foods/${_id}?email=${user.email}`,{
+        headers: {
+          Authorization: `Bearer ${user?.accessToken}`
+        }
+      }).then(res=>{
+        if(res.data.deletedCount){
+Swal.fire({
+      title: "Deleted!",
+      text: "Your file has been deleted.",
+      icon: "success"
+    });
+   const remaining = mydata.filter(item => item._id !== _id);
+    setMydata(remaining)
+        }
+      })
+    
+  }
+});
 
-const TableBody = () => {
+  }
      const [selectedFoodItem, setSelectedFoodItem] = useState(null);
        const [isModalOpen, setIsModalOpen] = useState(false);
-    const mockFoodItem = {
-  foodImage: "https://img.daisyui.com/images/profile/demo/2@94.webp",
-  foodTitle: "Test Banana",
-  category: "Fruits",
-  quantity: 5,
-  expiryDate: "2025-12-31",
-  description: "Yellow ripe bananas.",
-  addedDate: "2025-06-01",
-  userEmail: "test@example.com"
-};
+    
    
     return (
        <>
@@ -24,31 +50,29 @@ const TableBody = () => {
             <div className="avatar">
               <div className="mask mask-squircle h-12 w-12">
                 <img
-                  src="https://img.daisyui.com/images/profile/demo/2@94.webp"
+                  src={data.foodImage}
                   alt="Avatar Tailwind CSS Component" />
               </div>
             </div>
             <div>
-              <div className="font-bold">Hart Hagerty</div>
-              <div className="text-sm opacity-50">United States</div>
+              <div className="font-bold"></div>
+              <div className="text-sm opacity-50">{data.foodTitle}</div>
             </div>
           </div>
         </td>
         <td>
-          Zemlak, Daniel and Leannon
-          <br />
-          <span className="badge badge-ghost badge-sm">Desktop Support Technician</span>
+         {data.category}
         </td>
-        <td>Purple</td>
+        <td>{data.quantity}</td>
         <th>
           <button   onClick={() => {
-    setSelectedFoodItem(mockFoodItem);
+    setSelectedFoodItem(data);
     setIsModalOpen(true);
   }}
           className="btn btn-ghost btn-xs">Edite</button>
         </th>
         <th>
-            <button className="btn btn-ghost btn-xs">Delete</button>
+            <button onClick={()=>handleDelete(data._id)} className="btn btn-ghost btn-xs">Delete</button>
         </th>
       </tr>
     </tbody>

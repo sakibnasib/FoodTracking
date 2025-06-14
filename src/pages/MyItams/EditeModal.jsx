@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { use } from 'react';
 import { FaCamera, FaCalendarAlt, FaListAlt, FaBox, FaWeightHanging, FaInfoCircle } from 'react-icons/fa';
-
-
+import { AuthContext } from '../../provider/AuthProvider';
+import { FcVoicemail } from "react-icons/fc";
+import axios from '../../ApiHook/axiosInstance';
+import Swal from 'sweetalert2';
 const EditFoodModal = ({ isOpen, onClose, foodItem, }) => {
     if (!isOpen) return null;
-
+const {user}=use(AuthContext)
     const handleSubmit = async (e) => {
         e.preventDefault();
         const form = e.target;
@@ -17,9 +19,26 @@ const EditFoodModal = ({ isOpen, onClose, foodItem, }) => {
             quantity: formData.get('quantity'),
             expiryDate: formData.get('expiryDate'),
             description: formData.get('description'),
-            addedDate: foodItem.addedDate, // Keep original added date
-            userEmail: foodItem.userEmail // Keep original user email
+            addedDate: formData.get('addedDate'),
+            userEmail: formData.get('userEmail'),
         };
+
+        axios.put(`/food/${foodItem._id}?email=${user?.email}`,updatedFoodData,{
+        headers: {
+          Authorization: `Bearer ${user?.accessToken}`
+        }
+      })
+      .then(res=>{
+        if(res.data.modifiedCount){
+             Swal.fire({
+                       position: "top-center",
+                       icon: "success",
+                       title: "UpDateRoommateInfo successfully",
+                       showConfirmButton: false,
+                       timer: 1500,
+                     }); 
+        }
+      })
 
        console.log(updatedFoodData)
     };
@@ -46,8 +65,8 @@ const EditFoodModal = ({ isOpen, onClose, foodItem, }) => {
                         </label>
                        <input
                             type="text"
-                            name="foodTitle"
-                            defaultValue={``}
+                            name="foodImage"
+                            defaultValue={foodItem.foodImage}
                             className="input input-bordered w-full focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all"
                             required
                             placeholder="Food Image"
@@ -138,7 +157,20 @@ const EditFoodModal = ({ isOpen, onClose, foodItem, }) => {
                             placeholder="Enter food description"
                         />
                     </div>
-
+{/* user Email */}
+<div className="space-y-2 group">
+                            <label className="block text-sm font-medium text-gray-700 flex items-center gap-2">
+                                <FcVoicemail />
+                               User Email
+                            </label>
+                            <input
+                                type="text"
+                                name="userEmail"
+                                defaultValue={user?.email}
+                                className="input input-bordered w-full bg-gray-50 cursor-not-allowed"
+                                readOnly
+                            />
+                        </div>
                     {/* Added Date (Read-only) */}
                     <div className="space-y-2 group">
                         <label className="block text-sm font-medium text-gray-700 flex items-center gap-2">

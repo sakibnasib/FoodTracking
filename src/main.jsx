@@ -5,12 +5,16 @@ import App from './App.jsx'
 import { RouterProvider } from 'react-router'
 import router from './router/router.jsx'
 import AuthProvider from './provider/AuthProvider.jsx'
+import CountProvider from './provider/CountProvider.jsx'
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
- <AuthProvider>
+    <CountProvider>
+<AuthProvider>
  <RouterProvider router={router}/>
     </AuthProvider>
+    </CountProvider>
+ 
   </StrictMode>,
 )
