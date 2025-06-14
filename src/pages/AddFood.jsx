@@ -100,7 +100,7 @@ const AddFood = () => {
                                 <option value="Snacks">Snacks</option>
                                 <option value="Fruits">Fruits</option>
                                 <option value="Grains">Grains</option>
-                                <option value="Other">Other</option>
+                                
                             </select>
                         </div>
 

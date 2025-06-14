@@ -15,14 +15,31 @@ setLoading(false)
     }
     fechFoods()
   },[searchTerm])
+  const handleCat=(event)=>{   
+const selectedValue = event.target.value;
+  console.log(selectedValue)
+   const data=foods.filter(food=>food.category==selectedValue)
+   setFoods(data)
+  }
     return (
         <div>
             {/* head */}
-           <div className="flex justify-center items-center m-5">
+           <div className="flex justify-center items-center m-5 gap-15">
              <input type="text"
         placeholder="Search by title or category"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)} className="w-full py-3 pl-12 text-sm rounded-full sm:w-96 focus:outline-none bg-gray-100 text-gray-800 focus:bg-gray-50 border"  />
+        <div className="">
+          <select defaultValue="Select a category" onChange={handleCat} className="select select-success">
+  <option disabled={true}>Select a category</option>
+  <option value="Dairy">Dairy</option>
+                                <option value="Meat">Meat</option>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Snacks">Snacks</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Grains">Grains</option>
+</select>
+        </div>
            </div>
             
 

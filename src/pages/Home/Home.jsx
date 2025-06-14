@@ -4,14 +4,16 @@ import { useLoaderData } from 'react-router';
 import Expiry from './Expiry';
 import CounDown from './CounDown';
 import Faqs from './Faqs';
+import Carousel from './Carousel';
 const Home = () => {
 const{ data}=useLoaderData();
-console.log(data)
+
     return (
         <div>
           {/* ne */}
            <div className="">
-             <h1 className='text-[3rem] font-bold text-center '>NearlyExpiryFoods</h1>
+            <Carousel></Carousel>
+             <h1 className='text-[3rem] font-bold text-center mt-5 '>NearlyExpiryFoods</h1>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
                 {
                     data.map(food=><NearlyExpiryCard key={food._id} food={food} ></NearlyExpiryCard>)

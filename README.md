@@ -1,12 +1,74 @@
-# React + Vite
+# 🥗 SafeBite - Food Expiry Tracker System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live Site:** [https://your-live-site-link.com](https://your-live-site-link.com)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📌 Project Overview
 
-## Expanding the ESLint configuration
+**SafeBite** is a full-stack web application designed to help users track their food items and reduce food waste. It notifies users when their food is nearing expiry and showcases expired items, promoting better food management and sustainability.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This project was created as part of an assessment to demonstrate practical skills in full-stack web development, including authentication, secure CRUD operations, database integration, and responsive UI design.
+
+---
+
+## 🎯 Key Features
+
+- 🔐 **Authentication** using Firebase (Email + Password + Google)
+- 📦 **Add, Update, and Delete** food items
+- 📅 **Track expiry dates** and highlight foods nearing expiry
+- 🗃️ **Fridge Page** to view all foods with filters and search
+- 🛑 **Expired Items Section** with labels
+- 📝 **Add Notes** to food items you added
+- ⏳ **Countdown Timer** to expiry
+- 🔎 **Search and Filter** (by category/title)
+- 📊 **React CountUp** to display expired & nearly expired item count
+- ⚙️ **JWT Auth** for secure route protection and API access
+- 🧭 **404 Page** and **Loading Spinner**
+- 🎨 **Responsive UI** across devices
+- 🎬 **Framer Motion** animations
+
+---
+
+## 🔒 Authentication and Security
+
+- Firebase Authentication (Email/Password and Google login)
+- JWT Token system implemented on server
+- Secure access to private routes
+- Firebase config and MongoDB credentials are secured with `.env` files
+
+---
+
+## ⚙️ Technologies Used
+
+### 🧑‍💻 Client Side
+
+- React.js
+- React Router DOM
+- Firebase
+- Tailwind CSS (with optional shadcn or flowbite)
+- Framer Motion
+- React CountUp
+- Axios
+- React Toastify / SweetAlert
+- Vercel or Netlify (for deployment)
+
+### 🗄️ Server Side
+
+- Node.js
+- Express.js
+- MongoDB (with Mongoose)
+- CORS
+- 
+- dotenv
+
+---
+
+## 🚀 Deployment
+
+- ✅ Client deployed on: **Firebase**
+- ✅ Server deployed on: **Vercel**
+- Ensure all routes work on reload (no CORS/404/504 errors).
+
+
+

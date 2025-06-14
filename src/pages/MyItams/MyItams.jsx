@@ -25,7 +25,7 @@ const MyItams = () => {
        {
         loading ? <Loading></Loading>:<>
          <div>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto mt-5 mb-6">
   <table className="table">
     {/* head */}
     <thead>
