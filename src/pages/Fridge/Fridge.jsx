@@ -17,8 +17,7 @@ setLoading(false)
   },[searchTerm])
   const handleCat=(event)=>{   
 const selectedValue = event.target.value;
-  console.log(selectedValue)
-   const data=foods.filter(food=>food.category==selectedValue)
+   const data=foods.filter(food=>food.category===`${selectedValue}`)
    setFoods(data)
   }
     return (
