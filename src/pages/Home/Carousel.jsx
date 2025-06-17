@@ -43,7 +43,7 @@ function Carousel() {
               }}
             >
               <div className="flex flex-col justify-center text-center items-center bg-opacity-50 gap-3 rounded-lg">
-                <h2 className="text-6xl font-bold text-center text-gray-900">
+                <h2 className="text-4xl font-bold text-center text-gray-900">
                   {slide.title}
                 </h2>
               </div>
