@@ -3,11 +3,14 @@ import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import { useLoaderData } from 'react-router';
 import { AuthContext } from '../../provider/AuthProvider';
+import axios from '../../ApiHook/axiosInstance';
+import Swal from 'sweetalert2';
 const FoodDetails = () => {
     const{data}=useLoaderData();
     const {user}=use(AuthContext)
 const [note, setNote] = useState('');
   const [notes, setNotes] = useState([]);
+  console.log(note.text)
   const [timeRemaining, setTimeRemaining] = useState({
   days: 0,
   hours: 0,
@@ -49,19 +52,63 @@ const [note, setNote] = useState('');
 }, [data.expiryDate]);
 
 
-  const handleAddNote = async (e) => {
+useEffect(() => {
+  const fetchNotes = () => {
+    axios(`/notes?foodId=${data._id}`)
+      .then((res) => {
+        setNotes(res.data);
+      })
+      .catch((err) => {
+        console.error('Error loading notes:', err);
+        Swal.fire({
+          icon: 'error',
+          title: 'Failed to load notes',
+          text: 'Something went wrong while fetching the notes.',
+        });
+      });
+  };
+
+  fetchNotes(); 
+}, [data._id]); 
+
+  const handleAddNote =(e) => {
     e.preventDefault();
     if (!note.trim()) return;
 
     const newNote = {
       text: note,
+      foodId:data._id,
       postedDate: new Date().toISOString(),
       userEmail: user.email
     };
-
+ axios.post(`/notes?email=${user.email}`,newNote,{
+        headers: {
+          Authorization: `Bearer ${user?.accessToken}`
+        }
+      }).then((res) => {
+    // const savedNote = res.data || newNote;
+    // setNotes([...notes, savedNote]);
+    // setNote(newNote);
+    const savedNote = res.data || newNote;
+  setNotes([...notes, savedNote]);
+  setNote('');
+    Swal.fire({
+      icon: 'success',
+      title: 'Note added!',
+      text: 'Your note was successfully saved.',
+      timer: 2000,
+      showConfirmButton: false,
+    });
+  }).catch((error) => {
+    console.error('Error adding note:', error);
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Something went wrong while saving your note.',
+    });
+  });
     // Here you would typically save to your database
-    setNotes([...notes, newNote]);
-    setNote('');
+  
   };
 
   const isOwner = user?.email === data.userEmail;
@@ -161,9 +208,10 @@ const [note, setNote] = useState('');
           {notes.map((note, index) => (
             <div key={index} className="bg-gray-50 p-4 rounded-lg">
               <p className="text-gray-800">{note.text}</p>
+              
               <div className="mt-2 text-sm text-gray-500">
                 <p>Posted by: {note.userEmail}</p>
-                <p>Posted on: {format(new Date(note.postedDate), 'PPP')}</p>
+                <p>Posted on: {note.postedDate}</p>
               </div>
             </div>
           ))}

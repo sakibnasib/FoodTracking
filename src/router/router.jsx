@@ -12,6 +12,8 @@ import axios from '../ApiHook/axiosInstance';
 import FoodDetails from "../pages/Deatils/FoodDetails";
 import Loading from "../pages/shared/Loading";
 import PrivateRouter from "../provider/PrivateRouter";
+import About from "../pages/about/About";
+
 const router = createBrowserRouter([
     {
         path: "/",
@@ -19,7 +21,7 @@ const router = createBrowserRouter([
     children:
     [
       { path:'',
-        loader:()=>axios('/foods/nearexpiring'),
+        loader:()=>fetch('https://safe-bite-server.vercel.app/foods/nearexpiring'),
         hydrateFallbackElement:<Loading></Loading>,
       element:<Home></Home>
     },
@@ -49,6 +51,10 @@ const router = createBrowserRouter([
     {
       path:'/login',
       Component: Login,
+    },
+    {
+      path:'/about',
+      element:<About></About>
     },
     {
       path:'/register',

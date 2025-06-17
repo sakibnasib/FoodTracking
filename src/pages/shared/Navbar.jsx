@@ -37,6 +37,7 @@ const Navbar = () => {
         >
             Fridge
             </NavLink></li>
+           
         { user && <>
         <li><NavLink to='/addfood'
         className={({ isActive }) =>
@@ -53,6 +54,9 @@ const Navbar = () => {
             My Items
             </NavLink></li>
         </>}
+         <li><NavLink to='/about'className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }>About</NavLink></li>
       </ul>
     </div>
     <a className="btn btn-ghost text-xl">🥗SafeBite</a>
@@ -89,6 +93,11 @@ const Navbar = () => {
             My Items
             </NavLink></li>
         </>}
+ 
+            <li><NavLink to='/about'className={({ isActive }) =>
+                isActive ? "text-violet-600 underline font-semibold" : ""
+              }>About</NavLink></li>
+
     </ul>
   </div>
   <div className="navbar-end">

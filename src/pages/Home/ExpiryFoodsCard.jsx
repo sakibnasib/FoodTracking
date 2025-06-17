@@ -21,7 +21,7 @@ const ExpiryFoodsCard = ({food}) => {
          <div className="p-4">
            <h3 className="text-lg font-semibold text-gray-800 mb-2 flex items-center gap-2">
              <FaListAlt className="text-green-600" />
-            <span className='text-amber-200'> FoodTitle</span> : 
+            <span className='text-green-600'> FoodTitle</span> : 
              {food.foodTitle}</h3>
            <p className="text-gray-600 text-sm mb-2 flex items-center gap-2">
               <FaBox className="text-green-600" />

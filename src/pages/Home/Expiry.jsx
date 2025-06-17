@@ -1,14 +1,16 @@
 import React, { use, useEffect, useState } from 'react';
-import axios from '../../ApiHook/axiosInstance';
+// import axios from '../../ApiHook/axiosInstance';
 import Loading from '../shared/Loading';
 import ExpiryFoodsCard from './ExpiryFoodsCard';
 import { CountContext } from '../../provider/CountProvider';
+import axios from 'axios';
+
 const Expiry = () => {
     const [exData,setExdata]=useState([])
     const {setCount}=use(CountContext)
     const [loading,setLoading]=useState(true)
     useEffect(()=>{
-        axios('/foods/expired-foods')
+   axios('https://safe-bite-server.vercel.app/foods/expired-foods')
         .then(res=>{
             setExdata(res.data)
             console.log(res.data)
