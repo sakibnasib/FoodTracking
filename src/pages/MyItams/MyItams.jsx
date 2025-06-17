@@ -33,8 +33,8 @@ const MyItams = () => {
         <th>Name</th>
         <th>category</th>
         <th>Quantity</th>
-        <th>Button</th>
-        <th>{mydata.length}</th>
+        <th>Action</th>
+        
       </tr>
     </thead>
     {
