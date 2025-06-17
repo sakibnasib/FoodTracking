@@ -22,7 +22,7 @@ const router = createBrowserRouter([
     errorElement:<ErrorPage></ErrorPage>,
     children:
     [
-      { path:'',
+      { path:'/',
         loader:()=>fetch('https://safe-bite-server.vercel.app/foods/nearexpiring'),
         hydrateFallbackElement:<Loading></Loading>,
       element:<Home></Home>
