@@ -6,9 +6,10 @@ import CounDown from './CounDown';
 import Faqs from './Faqs';
 import Carousel from './Carousel';
 import PreservationTips from './PreservationTips';
+import VideoPlayer from './VideoPlayer';
 const Home = () => {
 const data=useLoaderData();
-console.log('sdg',data)
+ console.log({data})
     return (
         <div>
           {/* ne */}
@@ -25,7 +26,11 @@ console.log('sdg',data)
            <Expiry></Expiry>
            <Faqs></Faqs>
            <PreservationTips></PreservationTips>
+          <div className="flex justify-center items-center mt-10">
+             <VideoPlayer></VideoPlayer>
+          </div>
           <div className="flex justify-center items-center gap-10">
+            
              <CounDown data={data}></CounDown>
           </div>
         </div>

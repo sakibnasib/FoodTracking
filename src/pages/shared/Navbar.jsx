@@ -133,7 +133,7 @@ const Navbar = () => {
               </ul>
             </div>
      </> : <>
-         <div className="">
+         <div className="flex">
    <button className='btn btn-outline btn-info ml-3'> <Link to="/login">Login</Link></button>
    <button className='btn btn-outline btn-info'><Link to="/register">Register</Link></button>
    </div>
