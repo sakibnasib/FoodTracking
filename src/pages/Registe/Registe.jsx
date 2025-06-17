@@ -83,7 +83,7 @@ if (!passwordPattern.test(password)) {
 	}
     return (
         <div className=" flex justify-center bg-gradient-to-br from-green-50 to-blue-50   items-center ">
-            <div className="w-full max-w-md mt-5 p-8 space-y-3 rounded-2xl shadow-xl bg-white">
+            <div className="w-full max-w-md mt-5 p-8 space-y-3 rounded-2xl shadow-xl bg-white mb-5">
 	<h1 className="text-2xl font-bold text-center">Register</h1>
 	<form onSubmit={handleRegister} className="space-y-6">
         {/* name */}
