@@ -1,6 +1,6 @@
 # 🥗 SafeBite - Food Expiry Tracker System
 
-**Live Site:** [https://your-live-site-link.com](https://your-live-site-link.com)
+**Live Site:** [https://safebite-aac87.web.app/](https://safebite-aac87.web.app/)
 
 ---
 
