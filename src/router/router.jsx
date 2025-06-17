@@ -13,11 +13,13 @@ import FoodDetails from "../pages/Deatils/FoodDetails";
 import Loading from "../pages/shared/Loading";
 import PrivateRouter from "../provider/PrivateRouter";
 import About from "../pages/about/About";
+import ErrorPage from "../pages/shared/ErrorPage";
 
 const router = createBrowserRouter([
     {
         path: "/",
     element:<RootLayOut></RootLayOut>,
+    errorElement:<ErrorPage></ErrorPage>,
     children:
     [
       { path:'',
