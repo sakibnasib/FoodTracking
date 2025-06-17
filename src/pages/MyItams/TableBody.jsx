@@ -69,10 +69,10 @@ Swal.fire({
     setSelectedFoodItem(data);
     setIsModalOpen(true);
   }}
-          className="btn btn-ghost btn-xs">Edite</button>
+          className="btn bg-blue-500 btn-ghost btn-xs">Edite</button>
         </th>
         <th>
-            <button onClick={()=>handleDelete(data._id)} className="btn btn-ghost btn-xs">Delete</button>
+            <button onClick={()=>handleDelete(data._id)} className="btn bg-red-500 btn-ghost btn-xs">Delete</button>
         </th>
       </tr>
     </tbody>
