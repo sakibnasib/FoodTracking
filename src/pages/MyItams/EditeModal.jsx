@@ -4,9 +4,12 @@ import { AuthContext } from '../../provider/AuthProvider';
 import { FcVoicemail } from "react-icons/fc";
 import axios from '../../ApiHook/axiosInstance';
 import Swal from 'sweetalert2';
+import { useNavigate } from 'react-router';
 const EditFoodModal = ({ isOpen, onClose, foodItem, }) => {
+     const navigate =useNavigate();
     if (!isOpen) return null;
 const {user}=use(AuthContext)
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const form = e.target;
@@ -33,10 +36,11 @@ const {user}=use(AuthContext)
              Swal.fire({
                        position: "top-center",
                        icon: "success",
-                       title: "UpDateRoommateInfo successfully",
+                       title: "Your Food data has been successfully update",
                        showConfirmButton: false,
                        timer: 1500,
                      }); 
+                     navigate('/myitams')
         }
       })
 

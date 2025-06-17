@@ -25,7 +25,7 @@ axios.delete(`/foods/${_id}?email=${user.email}`,{
         if(res.data.deletedCount){
 Swal.fire({
       title: "Deleted!",
-      text: "Your file has been deleted.",
+      text: "Your food itam has been deleted.",
       icon: "success"
     });
    const remaining = mydata.filter(item => item._id !== _id);
