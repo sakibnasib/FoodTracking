@@ -26,11 +26,11 @@ const data=useLoaderData();
            <Expiry></Expiry>
            <Faqs></Faqs>
            <PreservationTips></PreservationTips>
-          <div className="flex justify-center items-center mt-10">
+          <div className="flex justify-center items-center mt-10 mb-5">
              <VideoPlayer></VideoPlayer>
           </div>
-          <div className="flex justify-center items-center gap-10">
-            
+          <div className="flex justify-center items-center gap-10 bg-green-50 ">
+
              <CounDown data={data}></CounDown>
           </div>
         </div>

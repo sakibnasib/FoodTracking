@@ -25,14 +25,14 @@ const Navbar = () => {
         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
         <li><NavLink to=''
         className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
         >
             Home
             </NavLink></li>
         <li><NavLink to='/fridge'
         className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
         >
             Fridge
@@ -41,14 +41,14 @@ const Navbar = () => {
         { user && <>
         <li><NavLink to='/addfood'
         className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
         >
             Add Food
             </NavLink></li>
             <li><NavLink to='/myitams'
             className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
             >
             My Items
@@ -65,14 +65,14 @@ const Navbar = () => {
     <ul className="menu menu-horizontal px-1">
        <li><NavLink to=''
        className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
        >
             Home
             </NavLink></li>
         <li><NavLink to='/fridge'
         className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
         >
             Fridge
@@ -80,14 +80,14 @@ const Navbar = () => {
          { user && <>
         <li><NavLink to='/addfood'
         className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
         >
             Add Food
             </NavLink></li>
             <li><NavLink to='/myitams'
             className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }
             >
             My Items
@@ -95,7 +95,7 @@ const Navbar = () => {
         </>}
  
             <li><NavLink to='/about'className={({ isActive }) =>
-                isActive ? "text-violet-600 underline font-semibold" : ""
+                isActive ? "text-green-400 underline font-semibold" : ""
               }>About</NavLink></li>
 
     </ul>
